@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <meta name="description" content="Explore a thoughtfully curated digital library of classic books across five subjects.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Open Shelf - A little more room to read">
+  <meta property="og:description" content="Explore a thoughtful collection of classic literature, science, history, philosophy, and mystery.">
+  <meta property="og:image" content="./hero-library-1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="./hero-library-1.png">
+  <title>Open Shelf — A little more room to read</title>
+  <style>
+    :root{--paper:#eeece4;--light:#fbfaf6;--ink:#232820;--muted:#77796f;--green:#355342;--dark:#233a30;--line:#deddd3;--gold:#c28d4b;--serif:Georgia,"Times New Roman",serif;--sans:"Segoe UI",Arial,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}button,input{font:inherit}a{color:inherit}button{color:inherit}
+    .site-header{position:sticky;z-index:10;top:0;background:rgba(245,242,235,.95);border-bottom:1px solid rgba(35,40,32,.09);backdrop-filter:blur(14px)}
+    .header-inner{width:min(1200px,calc(100% - 48px));min-height:76px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .brand{display:inline-flex;align-items:center;text-decoration:none;flex:none}.brand-logo{display:block;width:82px;height:64px;object-fit:contain;mix-blend-mode:multiply}.brand-fallback{display:none;margin-left:8px;font:22px var(--serif);font-weight:700}.brand-fallback span{color:var(--gold)}
+    .main-nav{display:flex;align-items:center;gap:20px;color:#55594f;font-size:12px}.main-nav a{text-decoration:none;white-space:nowrap}.main-nav a:hover,.main-nav a.active{color:var(--green)}
+    .menu-toggle{display:none;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--light);cursor:pointer}.menu-toggle span{display:block;width:18px;height:2px;margin:4px auto;background:var(--green);border-radius:2px;transition:.2s}.menu-toggle.active span:nth-child(1){transform:translateY(6px) rotate(45deg)}.menu-toggle.active span:nth-child(2){opacity:0}.menu-toggle.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+    .header-search{width:190px;position:relative;flex:none}.header-search input{width:100%;height:39px;padding:0 12px 0 36px;background:#eeece4;border:1px solid transparent;border-radius:24px;outline:none;font-size:12px}.header-search input:focus{border-color:#9aa697;background:var(--light)}.search-icon{position:absolute;left:13px;top:11px;width:14px;height:14px;border:1.5px solid #74776d;border-radius:50%}.search-icon:after{position:absolute;content:"";width:5px;height:1.5px;background:#74776d;right:-4px;bottom:-2px;transform:rotate(45deg)}
+    main{min-height:70vh}.page{display:none}.page.active{display:block}.wrap{width:min(1200px,calc(100% - 48px));margin:auto}
+    .hero{position:relative;overflow:hidden;min-height:430px;margin:28px auto 0;padding:62px 7%;display:flex;align-items:center;background:#e8e9df;border-radius:7px}    .hero:before,.hero:after{position:absolute;content:"";pointer-events:none}
+    .hero{transition:background .6s ease}.hero:after{display:none}.hero-copy{transition:opacity .35s,transform .35s}.hero.changing{background:#ddd9cc}.hero.changing .hero-copy{opacity:0;transform:translateY(8px)}
+    .hero:before{width:455px;height:455px;right:7%;top:20px;border:1px solid rgba(53,83,66,.18);border-radius:50%;box-shadow:0 0 0 36px rgba(53,83,66,.025),0 0 0 72px rgba(53,83,66,.025)}
+    .hero:after{width:240px;height:330px;right:17%;top:57px;background:linear-gradient(145deg,#bf9872,#755c49);border-radius:4px 13px 13px 4px;box-shadow:-10px 6px 0 #e7e1d3,-13px 9px 0 #c5bca9,20px 22px 40px rgba(39,43,35,.18);transform:rotate(7deg)}
+    .hero-art{position:absolute;z-index:1;width:240px;height:330px;right:17%;top:57px;display:grid;place-items:center;text-align:center;color:#f6eee0;transform:rotate(7deg);border-radius:4px 13px 13px 4px;box-shadow:-10px 6px 0 #e7e1d3,-13px 9px 0 #c5bca9,20px 22px 40px rgba(39,43,35,.18);cursor:pointer;transition:opacity .35s,transform .35s}.hero-art span{position:absolute;inset:20px 18px;border:1px solid rgba(255,255,255,.52);display:flex;flex-direction:column;justify-content:center;padding:20px;font:27px/1.05 var(--serif);letter-spacing:.5px}.hero-art small{display:block;margin-top:16px;font:8px var(--sans);letter-spacing:1.5px;text-transform:uppercase}.hero-art.changing{opacity:0;transform:rotate(7deg) translateY(10px) scale(.97)}
+    .hero-art.has-cover span{display:none}
+    .hero-copy{position:relative;z-index:2;max-width:510px}.eyebrow{margin:0 0 16px;color:var(--green);font-size:10px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase}h1,h2,h3,p{margin-top:0}
+    .hero h1{max-width:520px;margin-bottom:18px;font:500 clamp(42px,5vw,66px)/.99 var(--serif);letter-spacing:-2.5px}.hero-copy>p:not(.eyebrow){max-width:400px;margin-bottom:27px;color:#5e6258;font-size:14px;line-height:1.8}
+    .button{min-height:43px;padding:0 20px;display:inline-flex;justify-content:center;align-items:center;gap:9px;border:1px solid var(--green);border-radius:3px;background:var(--green);color:white;cursor:pointer;text-decoration:none;font-size:12px;font-weight:600;transition:.2s}.button:hover{background:var(--dark);transform:translateY(-1px)}.button.secondary{background:transparent;color:var(--green)}.button.secondary:hover{background:#e7ebe3}.button.light{background:var(--light);border-color:var(--line);color:var(--ink)}.button.light:hover{background:#eeece4}.hero-actions{display:flex;flex-wrap:wrap;gap:8px}
+    .stats{display:flex;align-items:center;gap:43px;padding:24px 7%;border-bottom:1px solid var(--line)}.stat{display:flex;align-items:baseline;gap:9px}.stat strong{font:23px var(--serif);color:var(--green)}.stat span{color:var(--muted);font-size:11px}
+    .section{padding:55px 0 8px}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:23px}.section-heading h2{margin:0;font:36px/1.1 var(--serif);letter-spacing:-1px}.section-heading p{margin:8px 0 0;color:var(--muted);font-size:12px}
+    .text-link{display:inline-flex;align-items:center;gap:8px;color:var(--green);text-decoration:none;font-size:12px;font-weight:600;white-space:nowrap}.text-link:hover{text-decoration:underline}
+    .category-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:45px}.category-tile{min-height:108px;padding:19px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);border-radius:4px;text-decoration:none;transition:.2s}.category-tile:hover{border-color:#849587;background:#f9f8f2;transform:translateY(-2px)}.category-tile span:first-child{color:var(--green);font:21px var(--serif)}.category-tile span:last-child{color:var(--muted);font-size:10px}
+    .shelf{padding:22px 0 66px}.book-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:22px;row-gap:34px}.book-card{min-width:0;cursor:pointer}
+    .cover{position:relative;overflow:hidden;width:100%;aspect-ratio:.72;padding:20px 15px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff8e9;border-radius:2px 6px 6px 2px;box-shadow:3px 5px 12px rgba(45,43,35,.15),inset 5px 0 4px rgba(0,0,0,.13);transition:transform .25s,box-shadow .25s}
+    .cover.real-cover{background-size:cover!important;background-position:center!important;padding:0}
+    .cover.real-cover:before,.cover.real-cover:after,.cover.real-cover .cover-kicker,.cover.real-cover .cover-title,.cover.real-cover .cover-author{display:none}
+    .book-card:hover .cover{transform:translateY(-5px) rotate(-.5deg);box-shadow:5px 10px 18px rgba(45,43,35,.2)}.cover:before{position:absolute;content:"";inset:9px 9px 9px 14px;border:1px solid rgba(255,255,255,.42);pointer-events:none}.cover:after{position:absolute;content:"";left:0;top:0;bottom:0;width:7px;background:rgba(0,0,0,.14)}
+    .cover-kicker{position:relative;z-index:1;margin-bottom:15px;font-size:7px;letter-spacing:2px;text-transform:uppercase;opacity:.8}.cover-title{position:relative;z-index:1;max-width:100%;font:clamp(17px,2vw,25px)/1.07 var(--serif);overflow-wrap:anywhere}.cover-author{position:relative;z-index:1;margin-top:18px;font-size:8px;letter-spacing:1.2px;text-transform:uppercase;opacity:.88}
+    .tone-olive{background:linear-gradient(145deg,#62755e,#33443b)}.tone-rust{background:linear-gradient(145deg,#ad7053,#673e35)}.tone-blue{background:linear-gradient(145deg,#698094,#304552)}.tone-cream{background:linear-gradient(145deg,#bba985,#766344)}.tone-plum{background:linear-gradient(145deg,#866879,#493847)}.tone-ochre{background:linear-gradient(145deg,#c08b4f,#73502d)}.tone-teal{background:linear-gradient(145deg,#53827b,#294c4a)}.tone-slate{background:linear-gradient(145deg,#72777c,#3f454a)}.tone-rose{background:linear-gradient(145deg,#b4767a,#68464d)}
+    .book-info{padding-top:13px}.book-category{margin-bottom:6px;color:var(--green);font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}.book-info h3{margin:0 0 5px;font:19px/1.2 var(--serif)}.book-info p{margin:0;color:var(--muted);font-size:11px}.empty-state{padding:50px 20px;color:var(--muted);text-align:center;grid-column:1/-1}
+    .inner-hero{padding:55px 0 40px;border-bottom:1px solid var(--line)}.inner-hero h1{margin:0 0 12px;font:50px/1.05 var(--serif);letter-spacing:-1.5px}.inner-hero p:last-of-type{max-width:590px;margin:0;color:var(--muted);font-size:14px;line-height:1.7}.subject-filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.filter-chip{padding:8px 13px;border:1px solid var(--line);border-radius:20px;color:#55594f;text-decoration:none;font-size:11px}.filter-chip:hover,.filter-chip.selected{background:var(--green);border-color:var(--green);color:white}
+    .about-layout{padding:66px 0 82px;display:grid;grid-template-columns:1fr 1.05fr;align-items:start;gap:80px}.about-layout h1{margin:0;font:54px/1 var(--serif);letter-spacing:-1.7px}.about-copy{color:#585c53;font-size:14px;line-height:1.9}.about-copy h2{margin:28px 0 8px;color:var(--ink);font:25px var(--serif)}.about-note{margin-top:28px;padding:19px 21px;border-left:3px solid var(--gold);background:#eeece4;font-size:12px;line-height:1.8}
+    .site-footer{margin-top:55px;background:var(--dark);color:#f6f2e9}.footer-inner{width:min(1200px,calc(100% - 48px));min-height:112px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-inner p{margin:0;color:rgba(255,255,255,.65);font-size:11px}.footer-brand{font:22px var(--serif)}.footer-brand span{color:#d3b37e}.footer-links{display:flex;align-items:center;flex-wrap:wrap;gap:14px}.footer-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:11px}.footer-links a:hover{color:white}.social-link{width:36px;height:36px;border:1px solid rgba(255,255,255,.18);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;transition:.2s}.social-link:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}.social-link svg{width:18px;height:18px;fill:currentColor}
+    .modal-backdrop{position:fixed;z-index:30;inset:0;padding:24px;display:none;align-items:center;justify-content:center;background:rgba(24,29,24,.62);backdrop-filter:blur(4px)}.modal-backdrop.open{display:flex}.book-modal{position:relative;width:min(720px,100%);max-height:min(90vh,700px);overflow:auto;padding:36px;display:grid;grid-template-columns:minmax(170px,.75fr) 1.25fr;align-items:center;gap:35px;background:var(--light);border-radius:5px;box-shadow:0 18px 70px rgba(0,0,0,.25)}
+    .modal-cover .cover{max-width:220px;margin:auto}.modal-content .eyebrow{margin-bottom:10px}.modal-content h2{margin:0 0 8px;font:36px/1.05 var(--serif)}.modal-author{margin:0 0 18px;color:var(--muted);font-size:13px}.modal-description{color:#5d6158;font-size:13px;line-height:1.75}.modal-meta{margin:20px 0;padding:15px 0;display:flex;gap:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.modal-meta div{display:grid;gap:5px}.modal-meta span{color:var(--muted);font-size:9px;letter-spacing:1px;text-transform:uppercase}.modal-meta strong{font-size:12px;font-weight:600}.modal-actions{display:flex;flex-wrap:wrap;gap:8px}.modal-actions .button{min-height:38px;padding:0 13px;font-size:11px}.modal-close{position:absolute;top:14px;right:15px;width:34px;height:34px;border:0;border-radius:50%;background:#eeece4;cursor:pointer;font-size:20px}.notice{min-height:18px;margin:10px 0 0;color:var(--green);font-size:11px}
+    .reviews{grid-column:1/-1;padding-top:20px;border-top:1px solid var(--line)}.reviews-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.reviews-heading h3{margin:0 0 4px;font:22px var(--serif)}.review-disclaimer{margin:0 0 12px;color:var(--muted);font-size:11px}.review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.review-card{padding:14px;background:#f0eee7;border-radius:4px}.review-stars{margin-bottom:7px;color:#a47738;font-size:12px;letter-spacing:2px}.review-card p{margin:0;color:#51564d;font:14px/1.5 var(--serif)}.comment-form{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:4px;background:#f9f8f2}.comment-form label{display:block;margin-bottom:8px;color:var(--ink);font-size:12px;font-weight:600}.comment-form textarea{width:100%;min-height:72px;padding:10px 12px;resize:vertical;border:1px solid var(--line);border-radius:3px;background:white;color:var(--ink);font:13px/1.5 var(--sans);outline:none}.comment-form textarea:focus{border-color:#9aa697}.rating-row{margin-bottom:10px}.rating-row>span{display:block;margin-bottom:5px;color:var(--ink);font-size:12px;font-weight:600}.star-rating{display:flex;gap:3px}.star-rating button{width:32px;height:32px;padding:0;border:0;background:transparent;cursor:pointer;color:#b9b9ad;font-size:24px;line-height:1}.star-rating button.active,.star-rating button:hover,.star-rating button.hovered{color:#a47738}.star-rating button:focus-visible{outline:2px solid #355342;outline-offset:2px;border-radius:3px}.comment-form-actions{margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:12px}.comment-form-actions span{color:var(--muted);font-size:10px}.comment-form .button{min-height:36px}
+    @media(max-width:1000px){.header-inner{flex-wrap:wrap;gap:14px;padding:13px 0}.main-nav{order:3;width:100%;justify-content:center;gap:18px}.header-search{margin-left:auto}.hero{min-height:390px;padding-left:6%}.hero:before{right:2%;transform:scale(.85)}.hero:after,.hero-art{right:12%;transform:rotate(7deg) scale(.86);transform-origin:center}.book-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 18px}.about-layout{gap:45px}}
+    @media(max-width:620px){.header-inner,.wrap,.footer-inner{width:min(calc(100% - 32px),1200px)}.header-inner{min-height:auto;position:relative}.brand-name{font-size:18px}.header-search{width:min(155px,38vw);margin-left:auto}.menu-toggle{display:block;flex:none}.main-nav{position:absolute;z-index:20;top:calc(100% - 4px);left:0;width:100%;max-height:0;overflow:hidden;order:initial;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border:1px solid transparent;border-radius:4px;background:var(--light);box-shadow:0 12px 28px rgba(35,40,32,.12);opacity:0;visibility:hidden;transition:max-height .25s ease,padding .25s ease,opacity .2s ease}.main-nav.open{max-height:420px;padding:8px;border-color:var(--line);opacity:1;visibility:visible}.main-nav a{width:100%;padding:12px 14px;border-bottom:1px solid var(--line)}.main-nav a:last-child{border-bottom:0}
+      .hero{min-height:515px;margin-top:16px;padding:35px 25px;align-items:flex-start}.hero-copy{max-width:100%}.hero h1{max-width:360px;font-size:47px}.hero-copy>p:not(.eyebrow){max-width:340px;font-size:13px}.hero:before{width:300px;height:300px;top:auto;bottom:-90px;right:3%;transform:none}.hero:after,.hero-art{width:145px;height:200px;top:auto;bottom:-15px;right:17%;transform:rotate(7deg)}.hero-art span{inset:13px 11px;padding:12px;font-size:20px}.hero-art small{margin-top:9px;font-size:6px}
+      .stats{padding:20px 2px;justify-content:space-between;gap:10px}.stat{display:block}.stat strong{display:block;font-size:21px}.stat span{font-size:9px}.section{padding-top:42px}.section-heading h2{font-size:30px}.category-row{grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:35px}.category-tile{min-height:88px;padding:14px}.category-tile:last-child{grid-column:span 2}.book-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:15px;row-gap:27px}.cover{padding:14px 10px}.cover-title{font-size:clamp(17px,6vw,25px)}
+      .inner-hero{padding:42px 0 31px}.inner-hero h1{font-size:42px}.about-layout{grid-template-columns:1fr;gap:30px;padding:48px 0}.about-layout h1{font-size:46px}.footer-inner{min-height:145px;flex-wrap:wrap;align-content:center;gap:12px}.footer-links{width:100%}.modal-backdrop{padding:12px}.book-modal{max-height:94vh;padding:30px 22px 22px;grid-template-columns:110px 1fr;gap:18px;align-items:start}.modal-cover .cover{padding:10px 7px}.modal-cover .cover-title{font-size:17px}.modal-cover .cover-kicker,.modal-cover .cover-author{font-size:6px}.modal-content h2{font-size:28px}.modal-meta{gap:16px}.modal-actions{grid-column:1/-1}.review-list{grid-template-columns:1fr}.comment-form-actions{align-items:flex-start}.comment-form-actions span{max-width:150px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+    .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+    @media(max-width:620px){.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+    .hero:before{display:none}
+    .hero-art.hero-photo{inset:0;width:100%;height:100%;display:block;border-radius:inherit;box-shadow:none;transform:none;cursor:default;background-size:cover;background-position:center;transition:opacity .35s}
+    .hero-art.hero-photo:after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,rgba(20,27,22,.5) 0%,rgba(20,27,22,.28) 45%,rgba(20,27,22,.05) 100%);pointer-events:none}
+    .hero-art.hero-photo.changing{opacity:0;transform:none}
+    .hero .eyebrow,.hero h1{color:#fff}
+    .hero-copy>p:not(.eyebrow){color:rgba(255,255,255,.9)}
+    .hero .button.secondary{background:rgba(251,250,246,.9);border-color:rgba(251,250,246,.9);color:var(--dark)}
+    .footer-inner{display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:start;gap:22px;padding:24px 0}
+    .footer-links{display:grid;grid-template-columns:1fr;justify-content:start;gap:10px 16px;grid-column:2;grid-row:1/span 2}
+    .footer-links:before{content:"Explore";grid-column:1/-1;color:#f6f2e9;font-size:12px;font-weight:700}
+    .footer-contact{grid-column:3;grid-row:1/span 2;display:grid;align-content:start;gap:12px}
+    .footer-contact h2{margin:0;font:22px var(--serif)}
+    .footer-phone{color:rgba(255,255,255,.85);font-size:13px;text-decoration:none}
+    .footer-social{display:flex;flex-wrap:wrap;gap:8px}
+    .footer-inner>p{grid-column:1;grid-row:2}
+    @media(max-width:620px){.footer-inner{grid-template-columns:1fr;min-height:auto;gap:18px;padding:24px 0}.footer-inner>*{grid-column:auto;grid-row:auto}.footer-inner>div:first-child{order:0}.footer-links{width:auto;order:1}.footer-contact{order:2}.footer-inner>p{order:3}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/home" aria-label="Open Shelf home"><img class="brand-logo" src="./images.jpg" alt="Open Shelf Reading Foundation" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><strong class="brand-fallback">open<span>shelf</span></strong></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-controls="mainNav" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="#/home" data-nav="home">Home</a><a href="#/subject/literature" data-nav="literature">Literature</a><a href="#/subject/science" data-nav="science">Science</a><a href="#/subject/history" data-nav="history">History</a><a href="#/subject/philosophy" data-nav="philosophy">Philosophy</a><a href="#/subject/mystery" data-nav="mystery">Mystery</a><a href="#/about" data-nav="about">About</a><a href="tel:0358962485">Contact Us</a>
+      </nav>
+      <label class="header-search"><span class="search-icon" aria-hidden="true"></span><input id="searchInput" type="search" placeholder="Find a book..." aria-label="Search books"></label>
+    </div>
+  </header>
+  <main>
+    <section class="page active" id="homePage" aria-label="Home"><div class="wrap">
+      <section class="hero" id="heroSection" style="background-image:linear-gradient(90deg,rgba(20,27,22,.40),rgba(20,27,22,.08)),url('./hero-library-1.png');background-size:cover;background-position:center;"><div class="hero-copy"><p class="eyebrow" id="heroEyebrow">A quiet corner of the internet</p><h1 id="heroTitle">Find your next favourite.</h1><p id="heroDescription">Thoughtful reads, timeless stories, and new ideas — gathered in one little library, ready when you are.</p><div class="hero-actions"><a class="button" id="heroExplore" href="#/subject/literature">Explore the library <span aria-hidden="true">→</span></a><a class="button secondary" id="heroDownload" href="#" target="_blank" rel="noopener noreferrer">Download EPUB <span aria-hidden="true">↓</span></a></div></div><div class="hero-art hero-photo" id="heroArt" role="img" aria-label="Library interior photo" style="background-image:url('./hero-library-1.png')"></div></section>
+      <div class="stats" aria-label="Library overview"><div class="stat"><strong>5</strong><span>subjects to explore</span></div><div class="stat"><strong id="statBookCount">15</strong><span>classic books</span></div><div class="stat"><strong id="statAuthorCount">14</strong><span>authors represented</span></div><div class="stat"><strong id="statEpubCount">15</strong><span>EPUB editions</span></div><div class="stat"><strong>∞</strong><span>new worlds to discover</span></div></div>
+      <section class="section" aria-labelledby="subjectsHeading"><div class="section-heading"><div><p class="eyebrow">Pick a path</p><h2 id="subjectsHeading">Browse by subject</h2></div><a class="text-link" href="#/subject/all">All subjects <span aria-hidden="true">→</span></a></div><div class="category-row" id="categoryTiles"></div></section>
+      <section class="section shelf" aria-labelledby="allBooksHeading"><div class="section-heading"><div><p class="eyebrow">Explore the whole collection</p><h2 id="allBooksHeading">All books</h2></div><a class="text-link" href="#/subject/all">Browse all books <span aria-hidden="true">→</span></a></div><div class="book-grid" id="allBooks"></div></section>
+      <section class="section shelf" aria-labelledby="featuredHeading"><div class="section-heading"><div><p class="eyebrow">A good place to start</p><h2 id="featuredHeading">Featured books</h2></div><a class="text-link" href="#/subject/all">Browse the shelves <span aria-hidden="true">→</span></a></div><div class="book-grid" id="featuredBooks"></div></section>
+      <section class="section" aria-labelledby="homeAboutHeading"><div class="section-heading"><div><p class="eyebrow">A note from the bookshelves</p><h2 id="homeAboutHeading">Stories belong to everyone.</h2></div><a class="text-link" href="#/about">More about us <span aria-hidden="true">→</span></a></div><div class="about-copy"><p>Open Shelf is a small, welcoming digital library built for curious readers. Browse five subjects and discover a classic or a new favourite.</p><h2>Read your way</h2><p>Open a book to see its author and publication year, then choose an available reading or download option. Public-domain editions link to Project Gutenberg; Open Shelf does not host book files.</p></div></section>
+    </div></section>
+    <section class="page" id="subjectPage" aria-label="Book subject"><div class="wrap"><div class="inner-hero"><p class="eyebrow" id="subjectEyebrow">The library</p><h1 id="subjectTitle">Browse books</h1><p id="subjectDescription"></p><div class="subject-filter" id="subjectFilters" aria-label="Choose a subject"></div></div><section class="shelf" aria-live="polite"><div class="section-heading"><div><p class="eyebrow" id="resultEyebrow">Curated for curious minds</p><h2 id="resultHeading">All books</h2></div></div><div class="book-grid" id="subjectBooks"></div></section></div></section>
+    <section class="page" id="aboutPage" aria-label="About Open Shelf"><div class="wrap about-layout"><div><p class="eyebrow">A note from the bookshelves</p><h1>Stories belong<br>to everyone.</h1></div><div class="about-copy"><p>Open Shelf is a small, welcoming digital library built for curious readers. Browse five subjects and discover a classic or a new favourite.</p><h2>Read your way</h2><p>Open a book to see its author and publication year, then choose an available reading or download option. For classic works in the public domain, links take you to Project Gutenberg. Share a book with a friend using your device's share menu or by copying its link.</p><h2>About the collection</h2><p>Our subject shelves bring together literature, science, history, philosophy, and mystery.</p><div class="about-note"><strong>A note on editions:</strong> Open Shelf links readers to external sources for public-domain books and does not host unauthorized downloads.</div></div></div></section>
+  </main>
+  <footer class="site-footer" id="contact"><div class="footer-inner"><div><div class="footer-brand">open<span>shelf</span></div><p>A little more room to read.</p></div><div class="footer-links"><a href="#/home">Home</a><a href="#/subject/all">Browse books</a><a href="#/about">About us</a><a href="tel:0358962485">Contact Us: 0358962485</a><a class="social-link" href="https://wa.me/92358962485" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.8 9.8 0 0 0-8.48 14.72L2 22l5.42-1.42A9.95 9.95 0 1 0 12.04 2Zm5.82 14.02c-.25.7-1.48 1.34-2.04 1.42-.52.08-1.19.11-1.92-.12-.44-.14-1-.33-1.72-.65a10.1 10.1 0 0 1-3.15-2.78 11.1 11.1 0 0 1-2.29-3.75c-.24-.42-.02-1.25.18-1.65.19-.38.5-.86.78-1.1.21-.18.31-.3.48-.5.17-.2.08-.38-.04-.53-.12-.15-.54-1.28-.74-1.75-.2-.47-.4-.4-.55-.41h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.15 1.69 2.58 4.1 3.62.57.25 1.02.39 1.37.5.58.18 1.1.16 1.52.1.46-.07 1.48-.61 1.69-1.2.21-.59.21-1.1.15-1.21-.06-.11-.22-.18-.46-.3-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1-.37-1.9-1.18-.7-.62-1.17-1.39-1.31-1.63-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78Z"/>  </svg></a><a class="social-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.34 7.98H1.98V22h3.36V7.98ZM3.66 2A1.95 1.95 0 1 0 3.66 5.9 1.95 1.95 0 0 0 3.66 2ZM22 13.86c0-4.21-2.25-6.17-5.25-6.17a4.53 4.53 0 0 0-4.1 2.25V7.98H9.29V22h3.36v-6.94c0-1.83.35-3.61 2.62-3.61 2.24 0 2.27 2.1 2.27 3.73V22H21v-7.73l1-0.41Z"/></svg></a><a class="social-link" href="https://www.pinterest.com/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" title="Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 2C6.92 2 4 5.84 4 9.1c0 2.05.78 3.88 2.45 4.56.27.11.52 0 .6-.3.06-.21.19-.75.25-.98.08-.31.05-.42-.17-.69a3.84 3.84 0 0 1-.71-2.28c0-2.94 2.2-5.57 5.73-5.57 3.12 0 4.84 1.91 4.84 4.46 0 3.35-1.48 6.18-3.68 6.18-1.22 0-2.13-1-1.84-2.24.35-1.48 1.03-3.07 1.03-4.14 0-.96-.51-1.76-1.57-1.76-1.25 0-2.25 1.29-2.25 3.02 0 1.1.37 1.85.37 1.85l-1.5 6.35c-.45 1.89-.07 4.21-.04 4.45.02.14.2.17.28.07.12-.15 1.64-2.03 2.16-3.9.15-.54.84-3.29.84-3.29a3.97 3.97 0 0 0 3.38 1.7c4.45 0 7.47-4.06 7.47-9.49C20.64 4.78 17.38 2 12.2 2Z"/></svg></a><a class="social-link" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.82c.85 0 1.71.11 2.51.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a></div><p>Made for readers, everywhere.</p></div></footer>
+  <div class="modal-backdrop" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="book-modal"><button class="modal-close" id="modalClose" type="button" aria-label="Close book details">×</button><div class="modal-cover" id="modalCover"></div><div class="modal-content"><p class="eyebrow" id="modalCategory"></p><h2 id="modalTitle"></h2><p class="modal-author" id="modalAuthor"></p><p class="modal-description" id="modalDescription"></p><div class="modal-meta"><div><span>Published</span><strong id="modalYear"></strong></div><div><span>Author</span><strong id="modalAuthorMeta"></strong></div></div><div class="modal-actions" id="modalActions"></div><p class="notice" id="modalNotice" aria-live="polite"></p></div><section class="reviews" aria-labelledby="reviewsHeading"><div class="reviews-heading"><h3 id="reviewsHeading">Sample reviews</h3></div><p class="review-disclaimer">Demo examples only — these are not actual reader reviews.</p><div class="review-list" id="modalReviews"></div><form class="comment-form" id="commentForm"><label for="commentText">Add your comment</label><textarea id="commentText" maxlength="500" placeholder="Share what you thought about this book..." required></textarea><div class="rating-row"><span id="ratingLabel">Rate this book </span><div class="star-rating" id="starRating" role="group" aria-labelledby="ratingLabel"><button type="button" data-rating="1" aria-label="1 star" aria-pressed="false">★</button><button type="button" data-rating="2" aria-label="2 stars" aria-pressed="false">★</button><button type="button" data-rating="3" aria-label="3 stars" aria-pressed="false">★</button><button type="button" data-rating="4" aria-label="4 stars" aria-pressed="false">★</button><button type="button" data-rating="5" aria-label="5 stars" aria-pressed="false">★</button></div></div><div class="comment-form-actions"><span id="commentStatus">Your comment is saved in this browser.</span><button class="button" type="submit">Post comment</button></div></form></section></div></div>
+  <script>
+    const subjects={
+      literature:{title:"Literature",description:"Stories that stay with you. Discover enduring novels and imaginative worlds from some of the most loved authors."},
+      science:{title:"Science",description:"Big questions, bold ideas, and the natural world — clear, curious classics for readers who want to know more."},
+      history:{title:"History",description:"Step into the past through foundational works on power, people, strategy, and the events that shaped our world."},
+      philosophy:{title:"Philosophy",description:"A shelf for life's largest questions: how to live, what to value, and how to see the world with fresh eyes."},
+      mystery:{title:"Mystery",description:"Follow the clues through foggy streets, country houses, and ingenious cases in classic detective fiction."}
+    };
+    const books=[
+      {id:"pride-and-prejudice",title:"Pride and Prejudice",author:"Jane Austen",year:"1813",category:"literature",tone:"tone-olive",description:"Elizabeth Bennet navigates family expectations, first impressions, and a complicated attraction to the proud Mr. Darcy.",gutenberg:"1342",cover:"https://www.gutenberg.org/cache/epub/1342/pg1342.cover.medium.jpg"},
+      {id:"frankenstein",title:"Frankenstein",author:"Mary Shelley",year:"1818",category:"literature",tone:"tone-slate",description:"A young scientist's ambition gives life to a creation whose loneliness and longing challenge its maker's sense of responsibility.",gutenberg:"84",cover:"https://www.gutenberg.org/cache/epub/84/pg84.cover.medium.jpg"},
+      {id:"alice",title:"Alice's Adventures in Wonderland",author:"Lewis Carroll",year:"1865",category:"literature",tone:"tone-cream",description:"Alice tumbles into a wonderfully strange world of riddles, curious creatures, and delightfully illogical adventures.",gutenberg:"11",cover:"https://www.gutenberg.org/cache/epub/11/pg11.cover.medium.jpg"},
+      {id:"origin-of-species",title:"On the Origin of Species",author:"Charles Darwin",year:"1859",category:"science",tone:"tone-teal",description:"Darwin's landmark work introduces natural selection and presents a new way to understand the diversity of life.",gutenberg:"1228",cover:"https://www.gutenberg.org/cache/epub/1228/pg1228.cover.medium.jpg"},
+      {id:"relativity",title:"Relativity: The Special and General Theory",author:"Albert Einstein",year:"1916",category:"science",tone:"tone-blue",description:"Einstein offers an accessible introduction to the ideas behind his theories of space, time, and gravity.",gutenberg:"5001",cover:"https://www.gutenberg.org/cache/epub/5001/pg5001.cover.medium.jpg"},
+      {id:"candle",title:"The Chemical History of a Candle",author:"Michael Faraday",year:"1861",category:"science",tone:"tone-ochre",description:"A celebrated series of lectures that uses an everyday candle to illuminate chemistry and the workings of nature.",gutenberg:"14474",cover:"https://www.gutenberg.org/cache/epub/14474/pg14474.cover.medium.jpg"},
+      {id:"art-of-war",title:"The Art of War",author:"Sun Tzu",year:"c. 5th century BCE",category:"history",tone:"tone-rust",description:"The concise ancient Chinese treatise on strategy, leadership, and understanding the conditions of conflict.",gutenberg:"132",cover:"https://www.gutenberg.org/cache/epub/132/pg132.cover.medium.jpg"},
+      {id:"prince",title:"The Prince",author:"Niccolò Machiavelli",year:"1532",category:"history",tone:"tone-plum",description:"A foundational Renaissance work examining political power, leadership, and the realities of governing.",gutenberg:"1232",cover:"https://www.gutenberg.org/cache/epub/1232/pg1232.cover.medium.jpg"},
+      {id:"histories",title:"The Histories",author:"Herodotus",year:"c. 440 BCE",category:"history",tone:"tone-cream",description:"An expansive account of the peoples and conflicts of the ancient world, often called the first work of history.",gutenberg:"2707",cover:"https://www.gutenberg.org/cache/epub/2707/pg2707.cover.medium.jpg"},
+      {id:"meditations",title:"Meditations",author:"Marcus Aurelius",year:"c. 180 CE",category:"philosophy",tone:"tone-olive",description:"Personal reflections from the Roman emperor on self-discipline, perspective, virtue, and living well.",gutenberg:"2680",cover:"https://www.gutenberg.org/cache/epub/2680/pg2680.cover.medium.jpg"},
+      {id:"republic",title:"The Republic",author:"Plato",year:"c. 375 BCE",category:"philosophy",tone:"tone-blue",description:"A dialogue exploring justice, education, and the ideal society, including the famous allegory of the cave.",gutenberg:"1497",cover:"https://www.gutenberg.org/cache/epub/1497/pg1497.cover.medium.jpg"},
+      {id:"tao-te-ching",title:"Tao Te Ching",author:"Laozi",year:"c. 4th century BCE",category:"philosophy",tone:"tone-teal",description:"A foundational text of Taoism, offering brief poetic reflections on simplicity, balance, and the way of nature.",gutenberg:"216",cover:"https://www.gutenberg.org/cache/epub/216/pg216.cover.medium.jpg"},
+      {id:"sherlock-holmes",title:"The Adventures of Sherlock Holmes",author:"Arthur Conan Doyle",year:"1892",category:"mystery",tone:"tone-rust",description:"Twelve ingenious cases bring the sharp-eyed detective Sherlock Holmes and Dr. Watson to Victorian London.",gutenberg:"1661",cover:"https://www.gutenberg.org/cache/epub/1661/pg1661.cover.medium.jpg"},
+      {id:"moonstone",title:"The Moonstone",author:"Wilkie Collins",year:"1868",category:"mystery",tone:"tone-ochre",description:"A priceless diamond disappears from an English country house in this pioneering mystery told through many voices.",gutenberg:"155",cover:"https://www.gutenberg.org/cache/epub/155/pg155.cover.medium.jpg"},
+      {id:"woman-in-white",title:"The Woman in White",author:"Wilkie Collins",year:"1859",category:"mystery",tone:"tone-slate",description:"A chance nighttime encounter leads to a tangled Victorian mystery of identity, secrets, and inheritance.",gutenberg:"583",cover:"https://www.gutenberg.org/cache/epub/583/pg583.cover.medium.jpg"},
+      {id:"jane-eyre",title:"Jane Eyre",author:"Charlotte Brontë",year:"1847",category:"literature",tone:"tone-plum",description:"An independent young woman seeks purpose, belonging, and love while confronting secrets at Thornfield Hall.",gutenberg:"1260",cover:"https://www.gutenberg.org/cache/epub/1260/pg1260.cover.medium.jpg"},
+      {id:"little-women",title:"Little Women",author:"Louisa May Alcott",year:"1868",category:"literature",tone:"tone-rose",description:"The four March sisters grow up, pursue their ambitions, and find their own paths through family life and change.",gutenberg:"514",cover:"https://www.gutenberg.org/cache/epub/514/pg514.cover.medium.jpg"},
+      {id:"voyage-of-beagle",title:"The Voyage of the Beagle",author:"Charles Darwin",year:"1839",category:"science",tone:"tone-teal",description:"Darwin's account of the voyage that shaped his observations of nature, fossils, and the diversity of life.",gutenberg:"944",cover:"https://www.gutenberg.org/cache/epub/944/pg944.cover.medium.jpg"},
+      {id:"expression-of-emotions",title:"The Expression of the Emotions in Man and Animals",author:"Charles Darwin",year:"1872",category:"science",tone:"tone-blue",description:"Darwin examines how emotional expressions appear across people and animals, drawing on observation and comparison.",gutenberg:"1227",cover:"https://www.gutenberg.org/cache/epub/1227/pg1227.cover.medium.jpg"},
+      {id:"peloponnesian-war",title:"The History of the Peloponnesian War",author:"Thucydides",year:"c. 400 BCE",category:"history",tone:"tone-slate",description:"Thucydides records the conflict between Athens and Sparta and reflects on leadership, politics, and war.",gutenberg:"7142",cover:"https://www.gutenberg.org/cache/epub/7142/pg7142.cover.medium.jpg"},
+      {id:"conquest-of-mexico",title:"The Conquest of Mexico",author:"William Hickling Prescott",year:"1843",category:"history",tone:"tone-ochre",description:"Prescott recounts the Spanish campaign in Mexico and the fall of the Aztec Empire.",gutenberg:"1209",cover:"https://www.gutenberg.org/cache/epub/1209/pg1209.cover.medium.jpg"},
+      {id:"problems-of-philosophy",title:"The Problems of Philosophy",author:"Bertrand Russell",year:"1912",category:"philosophy",tone:"tone-blue",description:"Russell introduces questions about knowledge, reality, and how philosophical inquiry can clarify what we know.",gutenberg:"5827",cover:"https://www.gutenberg.org/cache/epub/5827/pg5827.cover.medium.jpg"},
+      {id:"beyond-good-and-evil",title:"Beyond Good and Evil",author:"Friedrich Nietzsche",year:"1886",category:"philosophy",tone:"tone-plum",description:"Nietzsche challenges familiar assumptions about morality, truth, and the foundations of philosophy.",gutenberg:"4363",cover:"https://www.gutenberg.org/cache/epub/4363/pg4363.cover.medium.jpg"},
+      {id:"study-in-scarlet",title:"A Study in Scarlet",author:"Arthur Conan Doyle",year:"1887",category:"mystery",tone:"tone-rust",description:"Sherlock Holmes and Dr. Watson meet in this first novel-length case, following a murder from London to the American West.",gutenberg:"244",cover:"https://www.gutenberg.org/cache/epub/244/pg244.cover.medium.jpg"},
+      {id:"hound-of-baskervilles",title:"The Hound of the Baskervilles",author:"Arthur Conan Doyle",year:"1902",category:"mystery",tone:"tone-teal",description:"Holmes and Watson investigate a family legend and a suspicious death on the atmospheric Devon moors.",gutenberg:"2852",cover:"https://www.gutenberg.org/cache/epub/2852/pg2852.cover.medium.jpg"}
+    ];
+    const readerReviews={
+      literature:["A timeless story with characters I wanted to keep reading about.","Beautifully written, and still feels relevant today.","An engaging classic with plenty to think about.","A lovely pick for a quiet afternoon."],
+      science:["Fascinating ideas that made me curious to learn more.","A rewarding read for anyone who enjoys big questions.","A clear, thought-provoking look at the natural world.","A classic that makes complex ideas feel approachable."],
+      history:["A compelling window into another time; I kept thinking about its ideas.","An absorbing classic that made the past feel vivid.","An interesting perspective on people and events from the past.","A thoughtful read for anyone curious about history."],
+      philosophy:["Thought-provoking reflections that are easy to return to.","A quiet, memorable read that invites a second look.","A helpful starting point for thinking about life's big questions.","I enjoyed taking my time with these ideas."],
+      mystery:["A clever mystery that kept me guessing to the end.","A satisfying classic with a wonderfully atmospheric feel.","An entertaining case with details worth noticing.","A fun read for fans of a good puzzle."]
+    };
+    const categoryNames=Object.fromEntries(Object.entries(subjects).map(([key,value])=>[key,value.title]));
+    const subjectKeys=Object.keys(subjects);
+    const homePage=document.getElementById("homePage"),subjectPage=document.getElementById("subjectPage"),aboutPage=document.getElementById("aboutPage"),searchInput=document.getElementById("searchInput");
+    let activeSubject="",lastFocusedElement=null,activeBook=null;
+    function getReader(){
+      let reader=localStorage.getItem("openShelfReader");
+      if(!reader){
+        reader=`Reader ${Math.random().toString(36).slice(2,7).toUpperCase()}`;
+        localStorage.setItem("openShelfReader",reader);
+      }
+      return reader;
+    }
+    function trackBookActivity(bookId,action){
+      try{
+        const saved=JSON.parse(localStorage.getItem("openShelfActivity")||"[]");
+        saved.push({reader:getReader(),bookId,action,at:new Date().toISOString()});
+        localStorage.setItem("openShelfActivity",JSON.stringify(saved.slice(-1000)));
+      }catch(error){}
+    }
+    function escapeHtml(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]))}
+    const footerInner=document.querySelector(".footer-inner");
+    const footerLinks=document.querySelector(".footer-links");
+    footerLinks.querySelector('a[href="#/subject/all"]').remove();
+    subjectKeys.forEach(key=>{
+      const link=document.createElement("a");
+      link.href=`#/subject/${key}`;
+      link.textContent=subjects[key].title;
+      footerLinks.append(link);
+    });
+    const footerContact=document.createElement("section");
+    footerContact.className="footer-contact";
+    footerContact.setAttribute("aria-labelledby","footerContactHeading");
+    const footerContactHeading=document.createElement("h2");
+    footerContactHeading.id="footerContactHeading";
+    footerContactHeading.textContent="Contact Us";
+    footerContact.append(footerContactHeading);
+    const footerPhone=footerLinks.querySelector('a[href^="tel:"]');
+    footerPhone.className="footer-phone";
+    footerPhone.textContent="0358962485";
+    footerPhone.setAttribute("aria-label","Call 0358962485");
+    footerContact.append(footerPhone);
+    const footerSocial=document.createElement("div");
+    footerSocial.className="footer-social";
+    footerLinks.querySelectorAll(".social-link").forEach(link=>footerSocial.append(link));
+    footerContact.append(footerSocial);
+    footerInner.append(footerContact);
+    let selectedRating=0;
+    function getBookComments(bookId){try{const saved=JSON.parse(localStorage.getItem("openShelfComments")||"{}");return Array.isArray(saved[bookId])?saved[bookId]:[]}catch(error){return[]}}
+    function saveBookComment(bookId,comment,rating){try{const saved=JSON.parse(localStorage.getItem("openShelfComments")||"{}");const entry={text:comment,rating:Number(rating)||0};saved[bookId]=Array.isArray(saved[bookId])?[...saved[bookId],entry]:[entry];localStorage.setItem("openShelfComments",JSON.stringify(saved));return true}catch(error){return false}}
+    function renderBookReviews(book){const comments=getBookComments(book.id);const reviewCards=readerReviews[book.category].map(review=>`<article class="review-card"><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div><p>${escapeHtml(review)}</p></article>`).join("");const commentCards=comments.map(comment=>{const text=typeof comment==="string"?comment:comment.text;const rating=typeof comment==="string"?0:Number(comment.rating)||0;const ratingHtml=rating?`<div class="review-stars" aria-label="${rating} out of 5 stars">${"★".repeat(rating)}${"☆".repeat(5-rating)}</div>`:"";return `<article class="review-card">${ratingHtml}<p>${escapeHtml(text)}</p></article>`}).join("");document.getElementById("modalReviews").innerHTML=reviewCards+commentCards}
+    function coverMarkup(book){const coverUrl=book.cover||"";return `<div class="cover ${book.tone}${coverUrl?" real-cover":""}" style="${coverUrl?`background-image:url('${escapeHtml(coverUrl)}')`:''}" aria-label="Cover of ${escapeHtml(book.title)}"><span class="cover-kicker">Open Shelf Classics</span><span class="cover-title">${escapeHtml(book.title)}</span><span class="cover-author">${escapeHtml(book.author)}</span></div>`}
+    function bookCard(book){return `<article class="book-card" tabindex="0" role="button" aria-label="Open ${escapeHtml(book.title)} by ${escapeHtml(book.author)}" data-book="${book.id}">${coverMarkup(book)}<div class="book-info"><div class="book-category">${escapeHtml(categoryNames[book.category])}</div><h3>${escapeHtml(book.title)}</h3><p>${escapeHtml(book.author)} · ${escapeHtml(book.year)}</p></div></article>`}
+    function renderGrid(container,items,message){container.innerHTML=items.length?items.map(bookCard).join(""):`<p class="empty-state">${escapeHtml(message)}</p>`}
+    function getFeaturedBooks(){return subjectKeys.map(key=>books.find(book=>book.category===key)).concat(subjectKeys.map(key=>books.filter(book=>book.category===key).slice(-1)[0]))}
+    function renderHome(){document.getElementById("categoryTiles").innerHTML=subjectKeys.slice(0,5).map(key=>`<a class="category-tile" href="#/subject/${key}"><span>${escapeHtml(subjects[key].title)}</span><span>${books.filter(book=>book.category===key).length} books · Explore →</span></a>`).join("");document.getElementById("statBookCount").textContent=String(books.length);document.getElementById("statAuthorCount").textContent=String(new Set(books.map(book=>book.author)).size);document.getElementById("statEpubCount").textContent=String(books.filter(book=>book.gutenberg).length);renderGrid(document.getElementById("allBooks"),books,"No books available.");renderGrid(document.getElementById("featuredBooks"),getFeaturedBooks(),"No featured books yet.")}
+    function renderFilters(selected){document.getElementById("subjectFilters").innerHTML=`<a class="filter-chip${selected===""?" selected":""}" href="#/subject/all">All books</a>`+subjectKeys.map(key=>`<a class="filter-chip${selected===key?" selected":""}" href="#/subject/${key}">${escapeHtml(subjects[key].title.replace(" — English shelf",""))}</a>`).join("")}
+    function showPage(page){[homePage,subjectPage,aboutPage].forEach(element=>element.classList.remove("active"));page.classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
+    function route(){const hash=window.location.hash||"#/home",parts=hash.replace(/^#\/?/,"").split("/"),routeName=parts[0]||"home",routeSubject=parts[1]||"";searchInput.value="";document.querySelectorAll(".main-nav a").forEach(link=>link.classList.toggle("active",link.dataset.nav===(routeName==="subject"?routeSubject:routeName)));activeSubject="";
+      if(routeName==="about"){showPage(aboutPage);return}
+      if(routeName==="subject"){const selected=routeSubject==="all"?"":(subjects[routeSubject]?routeSubject:"literature");activeSubject=selected;const meta=selected?subjects[selected]:{title:"All books",description:"A little bit of everything, gathered in one place. Choose a subject or browse the whole collection."};document.getElementById("subjectTitle").textContent=meta.title;document.getElementById("subjectDescription").textContent=meta.description;document.getElementById("subjectEyebrow").textContent="The Open Shelf collection";document.getElementById("resultHeading").textContent=meta.title;document.getElementById("resultEyebrow").textContent="Curated for curious minds";renderFilters(selected);renderGrid(document.getElementById("subjectBooks"),books.filter(book=>!selected||book.category===selected),"No books found in this subject.");showPage(subjectPage);return}
+      renderHome();showPage(homePage)}
+    function searchBooks(query){const needle=query.trim().toLowerCase();if(!needle){if(activeSubject)renderGrid(document.getElementById("subjectBooks"),books.filter(book=>book.category===activeSubject),"No books found in this subject.");else{renderHome();showPage(homePage)}return}
+      const matches=books.filter(book=>[book.title,book.author,book.year,categoryNames[book.category]].join(" ").toLowerCase().includes(needle));document.getElementById("resultHeading").textContent="Search results";document.getElementById("resultEyebrow").textContent=`${matches.length} ${matches.length===1?"book":"books"} found`;renderGrid(document.getElementById("subjectBooks"),matches,`No books match “${query.trim()}”. Try another title, author, or subject.`);showPage(subjectPage);document.getElementById("subjectTitle").textContent="Search the library";document.getElementById("subjectDescription").textContent=`Showing matches for “${query.trim()}”.`;document.getElementById("subjectEyebrow").textContent="Find your next read";renderFilters("")}
+    function openBook(book){lastFocusedElement=document.activeElement;activeBook=book;trackBookActivity(book.id,"Opened");document.getElementById("modalCover").innerHTML=coverMarkup(book);document.getElementById("modalCategory").textContent=categoryNames[book.category];document.getElementById("modalTitle").textContent=book.title;document.getElementById("modalAuthor").textContent=`by ${book.author}`;document.getElementById("modalDescription").textContent=book.description;document.getElementById("modalYear").textContent=book.year;document.getElementById("modalAuthorMeta").textContent=book.author;document.getElementById("modalNotice").textContent="";document.getElementById("commentText").value="";selectedRating=0;document.querySelectorAll("#starRating button").forEach(button=>{button.classList.remove("active","hovered");button.setAttribute("aria-pressed","false")});document.getElementById("commentStatus").textContent="Your comment is saved in this browser.";renderBookReviews(book);const actions=document.getElementById("modalActions");
+      if(book.gutenberg){const readUrl=`https://www.gutenberg.org/ebooks/${book.gutenberg}`,downloadUrl=`https://www.gutenberg.org/ebooks/${book.gutenberg}.epub3.images`;actions.innerHTML=`<a class="button" href="${readUrl}" target="_blank" rel="noopener noreferrer" data-track-action="Read" data-track-book="${book.id}">Read online <span aria-hidden="true">↗</span></a><a class="button secondary" href="${downloadUrl}" target="_blank" rel="noopener noreferrer" data-track-action="Downloaded" data-track-book="${book.id}">Download EPUB <span aria-hidden="true">↓</span></a><button class="button light" type="button" data-share="${book.id}">Share <span aria-hidden="true">↗</span></button>`}
+      else{const findUrl=`https://www.google.com/search?q=${encodeURIComponent(book.legalSearch)}`;actions.innerHTML=`<a class="button" href="${findUrl}" target="_blank" rel="noopener noreferrer">Find a legal edition <span aria-hidden="true">↗</span></a><button class="button light" type="button" data-share="${book.id}">Share <span aria-hidden="true">↗</span></button>`;document.getElementById("modalNotice").textContent="English editions and ebook availability vary. This library does not host copyrighted book files."}
+      document.getElementById("bookModal").classList.add("open");document.getElementById("modalClose").focus()}
+    function closeModal(){document.getElementById("bookModal").classList.remove("open");if(lastFocusedElement&&typeof lastFocusedElement.focus==="function")lastFocusedElement.focus()}
+    document.addEventListener("click",event=>{
+      const trackLink=event.target.closest("[data-track-book]");
+      if(trackLink)trackBookActivity(trackLink.dataset.trackBook,trackLink.dataset.trackAction);
+      const card=event.target.closest("[data-book]");
+      if(card){const book=books.find(item=>item.id===card.dataset.book);if(book)openBook(book);return}
+      const shareButton=event.target.closest("[data-share]");if(shareButton){const book=books.find(item=>item.id===shareButton.dataset.share);if(!book)return;const shareData={title:`${book.title} — Open Shelf`,text:`Discover ${book.title} by ${book.author} on Open Shelf.`,url:`${window.location.origin}${window.location.pathname}#/subject/${book.category}`},notice=document.getElementById("modalNotice");
+        if(navigator.share){navigator.share(shareData).catch(error=>{if(error.name!=="AbortError")notice.textContent="Sharing was unavailable. You can copy the page link from your browser."})}
+        else if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(shareData.url).then(()=>{notice.textContent="Library link copied to clipboard."}).catch(()=>{notice.textContent="Couldn't copy automatically. Copy the page link from your browser."});
+        else notice.textContent="Copy the page link from your browser to share this book."}});
+    document.addEventListener("keydown",event=>{if(event.target.matches("[data-book]")&&(event.key==="Enter"||event.key===" ")){event.preventDefault();const book=books.find(item=>item.id===event.target.dataset.book);if(book)openBook(book)}if(event.key==="Escape"&&document.getElementById("bookModal").classList.contains("open"))closeModal()});
+    document.getElementById("commentForm").addEventListener("submit",event=>{
+      event.preventDefault();
+      const commentInput=document.getElementById("commentText");
+      const comment=commentInput.value.trim();
+      if(!activeBook||!comment)return;
+      if(saveBookComment(activeBook.id,comment,selectedRating)){
+        trackBookActivity(activeBook.id,"Commented");
+        commentInput.value="";
+        selectedRating=0;
+        document.querySelectorAll("#starRating button").forEach(button=>{button.classList.remove("active","hovered");button.setAttribute("aria-pressed","false")});
+        document.getElementById("commentStatus").textContent="Comment posted.";
+        renderBookReviews(activeBook);
+      }else{
+        document.getElementById("commentStatus").textContent="Comment could not be saved in this browser.";
+      }
+    });
+    document.querySelectorAll("#starRating button").forEach(button=>{
+      button.addEventListener("click",()=>{
+        selectedRating=Number(button.dataset.rating);
+        document.querySelectorAll("#starRating button").forEach(star=>{
+          const active=Number(star.dataset.rating)<=selectedRating;
+          star.classList.toggle("active",active);
+          star.setAttribute("aria-pressed",String(star===button));
+        });
+      });
+      button.addEventListener("mouseenter",()=>{
+        const hoverRating=Number(button.dataset.rating);
+        document.querySelectorAll("#starRating button").forEach(star=>star.classList.toggle("hovered",Number(star.dataset.rating)<=hoverRating));
+      });
+      button.addEventListener("mouseleave",()=>{
+        document.querySelectorAll("#starRating button").forEach(star=>star.classList.remove("hovered"));
+      });
+    });
+    const heroImages=[
+      {src:"./hero-library-1.png",alt:"Ornate historic library with tall bookshelves and painted ceiling"},
+      {src:"./hero-library-2.png",alt:"Modern library with curved wooden bookshelves"},
+      {src:"./hero-library-3.png",alt:"Warm reading room with bookshelves and study tables"},
+      {src:"./hero-library-4.png",alt:"Contemporary library with a dark spiral staircase"}
+    ];
+    heroImages.forEach(image=>{
+      const preload=new Image();
+      preload.src=image.src;
+    });
+    let heroIndex=0,heroTimer=null;
+    const heroSlides=[
+      {book:books[0],background:"#e8e9df",eyebrow:"A quiet corner of the internet",title:"Find your next favourite.",description:"Thoughtful reads, timeless stories, and new ideas — gathered in one little library, ready when you are."},
+      {book:books[3],background:"#dde9e4",eyebrow:"Ideas worth discovering",title:"Explore the world of science.",description:"Meet landmark discoveries, clear explanations, and bold ideas that changed how we understand nature."},
+      {book:books[6],background:"#ebe0d5",eyebrow:"Lessons from the past",title:"Step into history.",description:"Discover strategy, power, and the people and events that shaped the world we live in."},
+      {book:books[9],background:"#e3e4db",eyebrow:"Questions that stay with us",title:"Think a little deeper.",description:"Explore timeless reflections on justice, virtue, balance, and the art of living well."},
+      {book:books[12],background:"#e7dde1",eyebrow:"Every clue leads somewhere",title:"Follow the mystery.",description:"Enter foggy streets and hidden worlds in ingenious cases by the masters of detective fiction."}
+    ];
+    function updateHeroSlide(){
+      const heroSection=document.getElementById("heroSection"),heroArt=document.getElementById("heroArt"),slide=heroSlides[heroIndex],book=slide.book,image=heroImages[heroIndex%heroImages.length];
+      heroSection.classList.add("changing");
+      heroArt.classList.add("changing");
+      window.setTimeout(()=>{
+        heroSection.style.backgroundColor=slide.background;
+        heroSection.style.backgroundImage=`linear-gradient(90deg,rgba(20,27,22,.40),rgba(20,27,22,.08)),url('${image.src}')`;
+        heroSection.style.backgroundSize="cover";
+        heroSection.style.backgroundPosition="center";
+        document.getElementById("heroEyebrow").textContent=slide.eyebrow;
+        document.getElementById("heroTitle").textContent=slide.title;
+        document.getElementById("heroDescription").textContent=slide.description;
+        document.getElementById("heroExplore").href=`#/subject/${book.category}`;
+        document.getElementById("heroDownload").href=`https://www.gutenberg.org/ebooks/${book.gutenberg}.epub3.images`;
+        document.getElementById("heroDownload").dataset.trackAction="Downloaded";
+        document.getElementById("heroDownload").dataset.trackBook=book.id;
+        heroArt.style.backgroundImage=`url('${image.src}')`;
+        heroArt.setAttribute("aria-label",image.alt);
+        heroSection.classList.remove("changing");
+        heroArt.classList.remove("changing");
+      },350);
+      heroIndex=(heroIndex+1)%heroSlides.length;
+    }
+    function startHeroCarousel(){
+      updateHeroSlide();
+      if(heroTimer)return;
+      if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+        heroTimer=window.setInterval(updateHeroSlide,4000);
+      }
+    }
+    document.getElementById("modalClose").addEventListener("click",closeModal);document.getElementById("bookModal").addEventListener("click",event=>{if(event.target.id==="bookModal")closeModal()});searchInput.addEventListener("input",()=>searchBooks(searchInput.value));window.addEventListener("hashchange",route);
+    const menuToggle=document.getElementById("menuToggle");
+    const mainNav=document.getElementById("mainNav");
+    function closeMenu(){menuToggle.classList.remove("active");mainNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","Open navigation menu")}
+    menuToggle.addEventListener("click",()=>{const opening=!mainNav.classList.contains("open");mainNav.classList.toggle("open",opening);menuToggle.classList.toggle("active",opening);menuToggle.setAttribute("aria-expanded",String(opening));menuToggle.setAttribute("aria-label",opening?"Close navigation menu":"Open navigation menu")});
+    mainNav.addEventListener("click",event=>{if(event.target.closest("a"))closeMenu()});
+    document.addEventListener("keydown",event=>{if(event.key==="Escape")closeMenu()});
+    document.addEventListener("click",event=>{if(!event.target.closest(".header-inner"))closeMenu()});
+    const pinterestLink=document.querySelector('.social-link[aria-label="Pinterest"]');
+    if(pinterestLink)pinterestLink.href="https://pin.it/2Po3TZSKB";
+    renderHome();startHeroCarousel();route();
+  </script>
+</body>
+</html>

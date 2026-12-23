@@ -1,0 +1,6 @@
+{
+  "name": "Open Shelf",
+  "description": "A clean, modern digital library featuring 130+ classic books across eight subjects with advanced search, filtering, reading lists, and free EPUB editions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
